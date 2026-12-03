@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MARPH | 게임기획 포트폴리오</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="style.css?v=3">
+</head>
+<body class="marph">
+<div class="wrap">
+
+<nav class="top"><div class="in"><a class="brand" href="index.html">게임기획 포트폴리오</a><div class="links"><a href="patrol.html">야간순찰</a><a href="crosspoint.html">교차점</a><a href="cat.html">고양이 난장판</a><a href="slime.html">슬라임 이스케이프</a><a href="iijegwi.html">이이제귀</a><a class="on" href="marph.html">MARPH</a><a href="ai.html">AI와 일하는 방식</a></div></div></nav>
+
+<header class="head"><h1>MARPH <span class="en">몰프</span></h1><dl class="spec"><div><dt>종류</dt><dd>Windows AI 작업 앱 (도구)</dd></div><div><dt>기간</dt><dd>2026.11–2026.12, 혼자</dd></div><div><dt>맡은 일</dt><dd>문제 정의, 기능 기획, 설계 결정, 검증</dd></div><div><dt>구현</dt><dd>AI 코딩 도구 (Claude Code, OpenCode)</dd></div><div><dt>상태</dt><dd>직접 쓰는 중</dd></div></dl><figure class="cover"><img src="img/marph-cover.png" alt="MARPH 보드 화면"></figure></header>
+
+<p>게임, 글, 영상 작업을 AI 에이전트에게 맡기고, 진행 상황은 보드로 보는 개인 작업 앱이다. 게임은 아니지만 게임을 만들면서 생긴 불편을 직접 기획해서 풀었다. 이 포트폴리오도 MARPH로 정리했다.</p>
+<p>아래 화면은 소개용으로 가짜 엔진과 시험 자료를 넣어 찍었다.</p>
+
+<h2>만든 이유</h2>
+<p>AI와 게임을 만들수록 작업이 길어졌다. 그런데 무엇을 어디까지 했고 어떤 안을 왜 골랐는지가 대화 속에 묻혔다. <a href="iijegwi.html">이이제귀</a>에서 문제가 어디서 시작됐는지 거슬러 찾지 못한 것도 그래서였다.</p>
+<p>작업할 때마다 역할과 순서를 다시 설명해야 했고, 토큰이 어디에 얼마나 쓰이는지도 보이지 않았다. 이 세 가지를 앱 하나로 풀기로 했다.</p>
+
+<h2>핵심 기능</h2>
+<div class="table-wrap"><table>
+  <tr><th>기능</th><th>하는 일</th></tr>
+  <tr><td>모듈</td><td>분야별 에이전트, 작업 순서, 자료 틀을 묶어 한 번에 설치한다. 같은 설명을 반복하지 않게 했다.</td></tr>
+  <tr><td>보드</td><td>할 일, 결정, 메모를 18가지 화면으로 본다. 대화에서 정한 내용이 보드에 바로 남는다.</td></tr>
+  <tr><td>안전장치</td><td>작업 전 스냅샷, 되감기, 변경 검토, 외부 게시 전 승인을 둔다.</td></tr>
+  <tr><td>토큰 절약</td><td>작업별 예산 상한, 가벼운 일은 가벼운 모델로 보내기, AI 대신 코드로 하는 검사.</td></tr>
+  <tr><td>엔진 교체</td><td>새 AI 엔진은 기존 것과 비교 평가를 통과하고 승인해야 바뀐다.</td></tr>
+  <tr><td>비서, 일정</td><td>여러 프로젝트의 할 일과 막힌 결정을 모아 알려 준다.</td></tr>
+</table></div>
+
+<h2>보드: 한 자료를 18가지로 본다</h2>
+<p>같은 자료를 일의 성격에 맞는 화면으로 바꿔 본다. 기획서는 개요로, 일정은 타임라인으로, 밸런스 수치는 차트로 본다. 탭은 대화로 붙이거나 바꾼다.</p>
+<div class="gallery">
+  <figure class="wide"><img src="img/marph-b-lanes.png" alt="레인 화면" loading="lazy"><figcaption>레인: 할 일을 상태별 칸으로 나눠 본다.</figcaption></figure>
+  <figure><img src="img/marph-b-table.png" alt="표 화면" loading="lazy"><figcaption>표: 결정 목록을 한눈에 본다.</figcaption></figure>
+  <figure><img src="img/marph-b-matrix.png" alt="매트릭스 화면" loading="lazy"><figcaption>매트릭스: 마일스톤과 분야를 교차해 본다.</figcaption></figure>
+  <figure><img src="img/marph-b-relations.png" alt="관계판 화면" loading="lazy"><figcaption>관계판: 등장인물 사이 관계.</figcaption></figure>
+  <figure><img src="img/marph-b-stats.png" alt="상태 카드 화면" loading="lazy"><figcaption>상태 카드: 진행률과 막힌 일.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-b-storyboard.png" alt="스토리보드 화면" loading="lazy"><figcaption>스토리보드: 컷 순서와 대사, 생성 영상.</figcaption></figure>
+  <figure><img src="img/marph-b-memo.png" alt="메모함 화면" loading="lazy"><figcaption>메모함: 떠오른 생각을 모은다.</figcaption></figure>
+  <figure><img src="img/marph-b-gallery.png" alt="갤러리 화면" loading="lazy"><figcaption>갤러리: 도감과 아트 자료.</figcaption></figure>
+  <figure><img src="img/marph-b-tree.png" alt="트리 화면" loading="lazy"><figcaption>트리: 스킬 트리 구조.</figcaption></figure>
+  <figure><img src="img/marph-b-timeline.png" alt="타임라인 화면" loading="lazy"><figcaption>타임라인: 일정과 겹침.</figcaption></figure>
+  <figure><img src="img/marph-b-chart.png" alt="차트 화면" loading="lazy"><figcaption>차트: 레벨별 밸런스 수치.</figcaption></figure>
+  <figure><img src="img/marph-b-calendar.png" alt="달력 화면" loading="lazy"><figcaption>달력: 날짜별 일정.</figcaption></figure>
+  <figure><img src="img/marph-b-outline.png" alt="개요 화면" loading="lazy"><figcaption>개요: 문서처럼 접고 펴는 기획서.</figcaption></figure>
+  <figure><img src="img/marph-b-pins.png" alt="핀 보드 화면" loading="lazy"><figcaption>핀 보드: 자유 배치 아이디어.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-b-quadrant.png" alt="2×2 화면" loading="lazy"><figcaption>2×2: 중요도와 급한 정도로 우선순위를 가린다.</figcaption></figure>
+</div>
+
+<h3>보드 다루기</h3>
+<p>보드는 보기만 하는 화면이 아니다. 카드를 눌러 고치고, 대화로 고치고, 규칙에 어긋나는 수정은 저장 단계에서 막는다.</p>
+<div class="gallery">
+  <figure class="wide"><img src="img/marph-board-chat.png" alt="대화에서 보드를 고치는 화면" loading="lazy"><figcaption>대화에서 정한 내용이 보드에 바로 반영된다.</figcaption></figure>
+  <figure><img src="img/marph-ba-card.png" alt="카드 편집 패널" loading="lazy"><figcaption>카드를 누르면 편집 패널과 연결된 결정이 함께 열린다.</figcaption></figure>
+  <figure><img src="img/marph-ba-highlight.png" alt="관계 강조" loading="lazy"><figcaption>인물을 누르면 연결된 노드만 강조된다.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-ba-chatedit.png" alt="대화로 컷 수정" loading="lazy"><figcaption>컷을 짚고 "대사 좀 줄여줘"라고 하면 AI가 그 컷을 바로 고친다.</figcaption></figure>
+  <figure><img src="img/marph-ba-redesign.png" alt="대화로 보드 구조 변경" loading="lazy"><figcaption>보드 구조도 대화로 바꾸고 되돌린다.</figcaption></figure>
+  <figure><img src="img/marph-ba-refused.png" alt="규칙 위반 저장 거부" loading="lazy"><figcaption>규칙에 어긋나는 수정은 거부하고 이유를 보여 준다.</figcaption></figure>
+</div>
+
+<h2>안전장치: AI가 한 일을 되돌릴 수 있게</h2>
+<p>AI에게 일을 맡길수록 무엇이 바뀌었는지 확인하고 되돌릴 수 있어야 했다. 작업 결과, 변경 검토, 되감기, 승인을 모두 화면에서 처리한다.</p>
+<div class="gallery">
+  <figure class="wide"><img src="img/marph-a-result.png" alt="작업 결과 화면" loading="lazy"><figcaption>작업이 끝나면 바뀐 파일 수와 '다음 작업', '되돌리기'가 나온다.</figcaption></figure>
+  <figure><img src="img/marph-review.png" alt="변경 검토 화면" loading="lazy"><figcaption>AI가 바꾼 부분을 파일, 덩어리 단위로 검토한다.</figcaption></figure>
+  <figure><img src="img/marph-a-rewind.png" alt="되감기 화면" loading="lazy"><figcaption>메시지 단위로 되감고, 파일까지 되돌릴지 고른다.</figcaption></figure>
+  <figure><img src="img/marph-a-question.png" alt="에이전트 질문 카드" loading="lazy"><figcaption>에이전트가 물을 때는 카드로 묻는다. 10분 동안 답이 없으면 안전한 쪽으로 스스로 판단한다.</figcaption></figure>
+  <figure><img src="img/marph-ba-approval.png" alt="보드 옆 승인" loading="lazy"><figcaption>작업 중 권한 요청도 보드 옆 대화창에서 승인한다.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-e-plugin.png" alt="플러그인 코드 확인" loading="lazy"><figcaption>자연어로 만든 플러그인은 코드 전체를 보여 주고 승인을 받은 뒤 꺼진 상태로 설치한다.</figcaption></figure>
+</div>
+
+<h2>모듈과 워크플로우: 설명을 반복하지 않게</h2>
+<p>역할과 작업 순서를 모듈로 묶어 두면 프로젝트마다 다시 설명하지 않아도 된다. 모듈은 대화로 초안을 만들고, 설치 전에 내용을 미리 본다.</p>
+<div class="gallery">
+  <figure><img src="img/marph-e-draft.png" alt="모듈 초안 대화" loading="lazy"><figcaption>대화로 모듈 초안을 만든다.</figcaption></figure>
+  <figure><img src="img/marph-e-draft2.png" alt="고친 모듈 초안" loading="lazy"><figcaption>"QA 에이전트는 빼줘" 하면 바뀐 점이 표시된다.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-e-module-install.png" alt="모듈 설치 확인" loading="lazy"><figcaption>설치 전에 에이전트, 워크플로우, 규칙, 자료 틀을 미리 본다.</figcaption></figure>
+  <figure><img src="img/marph-workflow.png" alt="워크플로우 편집 화면" loading="lazy"><figcaption>개발 → QA → 검증 순서를 잇고, 실패하면 다시 수정으로 돌린다.</figcaption></figure>
+  <figure><img src="img/marph-a-wfapproval.png" alt="워크플로우 승인 노드" loading="lazy"><figcaption>중간에 사람의 승인을 받는 단계를 둔다.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-a-wfrun.png" alt="워크플로우 실행 결과" loading="lazy"><figcaption>실행 결과에서 지나간 단계와 결과를 확인한다.</figcaption></figure>
+</div>
+
+<h2>엔진 교체와 사용량</h2>
+<p>새 AI 엔진이 나와도 바로 바꾸지 않는다. 같은 작업을 두 엔진으로 돌려 성공률과 토큰을 비교하고, 통과한 것만 승인해서 바꾼다.</p>
+<div class="gallery">
+  <figure class="wide"><img src="img/marph-eval.png" alt="엔진 비교 평가 통과" loading="lazy"><figcaption>엔진 v2.3.0 비교 평가 통과(토큰 −10%). 통과해야 '이 엔진으로 전환'이 열린다.</figcaption></figure>
+  <figure><img src="img/marph-u-discovery.png" alt="탐색 항목" loading="lazy"><figcaption>새 엔진을 7가지 기준으로 평가한다.</figcaption></figure>
+  <figure><img src="img/marph-u-report.png" alt="비교 평가 보고서" loading="lazy"><figcaption>작업별 A/B 성공 여부와 토큰.</figcaption></figure>
+  <figure><img src="img/marph-a-activity.png" alt="활동 화면" loading="lazy"><figcaption>작업 수, 성공률, 사용량, 비용.</figcaption></figure>
+  <figure><img src="img/marph-a-models.png" alt="모델 설정" loading="lazy"><figcaption>주력 모델과 가벼운 모델을 역할로 나눈다.</figcaption></figure>
+  <figure class="wide"><img src="img/marph-a-browser.png" alt="내장 브라우저" loading="lazy"><figcaption>내장 브라우저: 에이전트가 오른쪽 창에서 웹을 직접 다룬다.</figcaption></figure>
+</div>
+
+<h2>맡은 일</h2>
+<p>문제를 정의하고 단계별 계획을 세웠다. 비슷한 오픈소스 8개를 비교한 뒤, 다른 도구에 붙이는 대신 독립 앱으로 만들고 작업마다 예산 상한을 두기로 정했다.</p>
+<p>코드는 AI가 썼다. 기능을 넣을 때마다 직접 써 보고, 측정 보고서와 외부 보안 검토로 결과를 확인했다.</p>
+
+<h2>써 보며 고친 것</h2>
+<div class="table-wrap"><table>
+  <tr><th>써 보며 느낀 것</th><th>확인한 것</th><th>바꾼 것</th></tr>
+  <tr><td>대화가 길어지면 토큰이 빨리 닳음</td><td>셸 명령 위주 작업에서 지난 대화가 계속 다시 읽힘</td><td>대화 압축을 기본으로 켬. 해당 작업 토큰 22.7% 감소</td></tr>
+  <tr><td>잠깐 쉬고 오면 비용이 튐</td><td>캐시가 35분까지는 살아 있고 65분이면 사라짐을 실측</td><td>30분 동안 쉬면 미리 압축</td></tr>
+  <tr><td>Unity 작업이 시작부터 무거움</td><td>Unity 도구 49개 설명만으로 약 33k 토큰</td><td>필요한 도구만 허용 목록으로 켬</td></tr>
+  <tr><td>다른 에이전트로 넘길 때 일이 끊김</td><td>인계 실패 사례를 기록해 원인 확인</td><td>이틀 뒤 인계 규칙 수정</td></tr>
+</table></div>
+
+
+<h3>남은 것</h3>
+<p>지금은 혼자 쓰는 도구라 다른 사람이 처음 쓸 때 어디서 막히는지는 아직 모른다. 이 포트폴리오를 MARPH 모듈과 보드로 만든 과정이 첫 실사용 기록이다.</p>
+
+<div class="pager"><a href="iijegwi.html">이이제귀</a><a href="ai.html">AI와 일하는 방식</a></div>
+<p class="foot">메일 <a href="mailto:dnfltkagudwp@gmail.com">dnfltkagudwp@gmail.com</a></p>
+</div>
+</body>
+</html>
