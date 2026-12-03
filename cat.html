@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>고양이 난장판 | 게임기획 포트폴리오</title>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body class="cat">
 <div class="wrap">
 
 <nav class="top"><div class="in"><a class="brand" href="index.html">게임기획 포트폴리오</a><div class="links"><a href="patrol.html">야간순찰</a><a href="crosspoint.html">교차점</a><a class="on" href="cat.html">고양이 난장판</a><a href="slime.html">슬라임 이스케이프</a><a href="iijegwi.html">이이제귀</a><a href="ai.html">AI와 일하는 방식</a></div></div></nav>
 
-<header class="head"><h1>고양이 난장판 <span class="en">Purrcelain Panic</span></h1><dl class="spec"><div><dt>장르</dt><dd>3D 물리 액션 로그라이트</dd></div><div><dt>플랫폼</dt><dd>PC, Unity 6</dd></div><div><dt>내가 한 일</dt><dd>기획, 튜닝, 플레이 판단</dd></div><div><dt>구현</dt><dd>AI 코딩 도구</dd></div></dl></header>
+<header class="head"><h1>고양이 난장판 <span class="en">Purrcelain Panic</span></h1><dl class="spec"><div><dt>장르</dt><dd>3D 물리 액션 로그라이트</dd></div><div><dt>플랫폼</dt><dd>PC, Unity 6</dd></div><div><dt>맡은 일</dt><dd>기획, 튜닝, 플레이 판단</dd></div><div><dt>구현</dt><dd>AI 코딩 도구</dd></div></dl></header>
 
 <p>식탁 뒤에 기대 선 고양이가 앞발로 도자기를 쳐서 바닥에 떨어뜨리는 게임이다. 한 판은 180초이고, 집주인이 돌아오기 전에 최대한 많이 깨면 된다.</p>
-<p>기획, 튜닝, 플레이 판단은 내가 했고 구현은 AI 코딩 도구에 지시했다. 3D 에셋은 AI로 만든 뒤 정리했다.</p>
+<p>3D 에셋은 AI로 만든 뒤 정리했다.</p>
 
 <h2>살리고 싶었던 재미</h2>
 <p>많이 깨는 것보다 세게, 멀리, 연달아 깰수록 기분이 좋은 게임을 만들고 싶었다.</p>
@@ -48,7 +48,7 @@
 
 <h3>팔 길이</h3>
 <p>처음엔 상체를 숙이게 해 봤다. 재 보니 10° 숙여도 손끝이 0.28m에서 0.33m로 늘 뿐이었고, 더 숙이면 오히려 줄었다. 팔을 늘리는 건 에셋 비율이 깨져서 안 했다.</p>
-<p>대신 손끝에서 판정을 0.18m 더 뻗는 충격파 '발톱 바람'을 넣고, 같은 이름의 능력 카드로 사거리를 더 키울 수 있게 했다. 손이 안 닿는 답답함이 키워야 할 목표가 됐다.</p>
+<p>대신 손끝에서 판정을 0.18m 더 뻗는 충격파 '발톱 바람'을 넣고, 같은 이름의 능력 카드로 사거리를 더 키울 수 있게 했다.</p>
 
 <h3>쉬는 구간</h3>
 <p>식탁 위 도자기가 스테이지별 최소 개수(3, 5, 7개)보다 적어지면 바로 채우게 했다. 그러자 깨는 수가 두 배가 되면서 레벨업이 너무 잦아졌다. 경험치 요구량 증가폭을 3에서 5로 올려 맞췄다.</p>
@@ -61,8 +61,8 @@
 <p>쉬는 구간은 계속 조준해서 깨는 자동 플레이 봇을 AI가 만들어 돌렸다. 생성은 예정대로 되는데 깨는 속도를 못 따라간다는 걸 숫자로 확인할 수 있었다.</p>
 
 <h2>직접 확인한 일</h2>
-<p>아이디어 선정, 기획, 선택지 결정은 내가 했다. 단계마다 직접 플레이하고 느낀 점을 AI에 전했다. 모든 수치는 한곳에 모아 관리하면서 기획서 튜닝표와 맞췄다.</p>
-<p>화면 밀림은 에디터 창이 뒤에 있으면 AI가 재현하지 못했다. 그래서 로그를 남기는 진단 도구를 넣고, 내가 직접 플레이해서 로그를 모았다. 고양이는 그대로인데 카메라만 매 프레임 조금씩 움직이고 있었고, 원인은 카메라 흔들림이 다음 프레임 기준 위치에 계속 더해지는 것이었다.</p>
+<p>단계마다 직접 플레이하고 느낀 점을 AI에 전했다. 수치는 한곳에 모아 두고 기획서 튜닝표와 맞췄다.</p>
+<p>화면 밀림은 에디터 창이 뒤에 있으면 AI가 재현하지 못했다. 그래서 로그를 남기는 진단 도구를 넣고 직접 플레이하면서 로그를 모았다. 고양이는 그대로인데 카메라만 매 프레임 조금씩 움직이고 있었고, 원인은 카메라 흔들림이 다음 프레임 기준 위치에 계속 더해지는 것이었다.</p>
 <p>플레이해 보니 능력을 골라도 차이가 잘 안 느껴졌다. 강철 앞발은 +12%에서 +20%로, 넓은 휘두르기는 +8%에서 +20%로 올리는 등 능력 수치도 같이 손봤다.</p>
 
 <h2>전과 후</h2>

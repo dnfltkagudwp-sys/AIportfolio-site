@@ -192,6 +192,24 @@ body.home h2 { margin-top: 64px; }
 .notes { list-style: none; padding: 0; }
 .notes li { background: var(--paper); border: 1px solid var(--line); padding: 14px 18px; }
 
+/* ---------- 상호작용: 색과 밑줄만 살짝 ---------- */
+html { scroll-behavior: smooth; }
+a { transition: color .18s ease, text-decoration-color .18s ease; }
+.top .links a, .pager a {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
+  transition: color .18s ease, background-size .22s ease;
+}
+.top .links a:hover, .pager a:hover { background-size: 100% 1px; }
+.top .links a.on { background-size: 100% 2px; }
+.game { transition: border-top-color .18s ease; }
+.game img { transition: filter .25s ease; }
+.game:hover img { filter: brightness(1.06) saturate(1.08); }
+a:focus-visible { outline: 2px solid var(--point); outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { transition: none !important; }
+}
+
 /* ---------- 좁은 화면 ---------- */
 @media (max-width: 640px) {
   body { font-size: 16px; }
